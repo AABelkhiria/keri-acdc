@@ -24,19 +24,14 @@
 //!
 //! # What this port refuses
 //!
-//! The reference validates none of its inputs. Four of its behaviours are recorded in
-//! `fixtures/credential/` and deliberately not reproduced, because each derives an identifier
-//! from something other than what the caller supplied:
+//! Each of these would derive an identifier from something other than what the caller supplied:
 //!
-//! - **JavaScript hoists array-index-like keys.** An attribute named `0` is serialized ahead of
-//!   every other field, including the `d` written first, and the digest commits to that order. An
-//!   insertion-ordered map cannot reproduce it — ADR `0008` settled that — so such a label is
-//!   rejected in every caller-supplied block rather than silently committing to different bytes.
-//! - **An attribute named `v` is treated as a version string** and rewritten to the block's own
-//!   length. `v` is reserved here, as is `d`, which the reference overwrites with its placeholder.
-//! - **A fractional or oversized number is committed as a double.** `SadValue` accepts only exact
-//!   safe integers, for the reason ADR `0008` gives.
-//! - **The issuer, registry, schema, and issuee are unchecked text.** Here they are typed.
+//! - **Array-index-like labels.** JavaScript serializes a key such as `0` ahead of every other
+//!   field, which an insertion-ordered map cannot reproduce, so such a label is rejected in every
+//!   caller-supplied block.
+//! - **The attribute labels `d` and `v`**, which are reserved.
+//! - **Fractional or oversized numbers.** `SadValue` accepts only exact safe integers.
+//! - **Untyped identifiers.** The issuer, registry, schema, and issuee are typed.
 //!
 //! # Example
 //!
@@ -113,7 +108,6 @@ pub const DIGEST_ALGORITHM: DigestAlgorithm = DigestAlgorithm::Blake3_256;
 
 /// Largest privacy salt this builder accepts, in bytes.
 ///
-/// The reference accepts any string; its own callers supply a qualified salt of 24 characters.
 /// The bound exists because the value is committed into an identifier.
 pub const MAX_NONCE_BYTES: usize = 256;
 
@@ -173,8 +167,7 @@ impl fmt::Display for CredentialBlock {
 ///
 /// A registry identifier is the self-addressing prefix of the `vcp` event that created it, so it
 /// is an [`IdentifierPrefix`] like any other. The newtype exists because a credential names two
-/// prefixes — its issuer and its registry — whose meanings are unrelated and whose positions the
-/// reference has no way to distinguish.
+/// prefixes — its issuer and its registry — whose meanings are unrelated.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RegistryIdentifier {
     prefix: IdentifierPrefix,
@@ -247,9 +240,8 @@ pub struct CredentialAttributes {
 impl CredentialAttributes {
     /// Starts an attribute block stamped at `timestamp`.
     ///
-    /// The reference defaults this to the system clock. A protocol crate reads no clock, so the
-    /// caller supplies a validated [`Timestamp`], exactly as a reply's and a registry nonce's are
-    /// supplied.
+    /// A protocol crate reads no clock, so the caller supplies a validated [`Timestamp`], exactly
+    /// as a reply's and a registry nonce's are supplied.
     #[must_use]
     pub fn new(timestamp: Timestamp) -> Self {
         Self {
@@ -305,9 +297,9 @@ impl CredentialAttributes {
     ///
     /// # Errors
     ///
-    /// Returns [`CredentialError::ReservedLabel`] for `d` or `v`, which the reference overwrites
-    /// or reinterprets; [`CredentialError::TypedLabel`] for `i`, `u`, or `dt`, which have their
-    /// own validated methods; [`CredentialError::ArrayIndexLabel`] for a label JavaScript would
+    /// Returns [`CredentialError::ReservedLabel`] for `d` or `v`; [`CredentialError::TypedLabel`]
+    /// for `i`, `u`, or `dt`, which have their own validated methods;
+    /// [`CredentialError::ArrayIndexLabel`] for a label JavaScript would
     /// hoist; [`CredentialError::LabelTooLong`]; [`CredentialError::DuplicateLabel`]; and the
     /// nested-value failures listed on [`CredentialBuilder::edges`].
     pub fn attribute(self, label: impl Into<String>, value: impl Into<SadValue>) -> Result<Self, CredentialError> {
@@ -469,10 +461,8 @@ impl Credential {
 
 /// Builds one ACDC credential and derives both of its identifiers.
 ///
-/// The issuer, registry, schema, and attribute block are all required. The reference declares the
-/// registry and schema optional and would issue a credential naming neither; both are required
-/// here, because a credential outside a registry has no status to check and one without a schema
-/// claims nothing. The fixture records what the reference emits for each.
+/// The issuer, registry, schema, and attribute block are all required: a credential outside a
+/// registry has no status to check and one without a schema claims nothing.
 #[derive(Clone, Debug)]
 pub struct CredentialBuilder {
     issuer: IdentifierPrefix,
@@ -591,7 +581,7 @@ impl CredentialBuilder {
     }
 }
 
-/// Rejects a privacy salt the reference would commit unchecked.
+/// Rejects an empty or oversized privacy salt.
 fn check_nonce(nonce: &str) -> Result<(), CredentialError> {
     if nonce.is_empty() {
         return Err(CredentialError::EmptyNonce);
@@ -743,9 +733,6 @@ fn is_array_index_label(label: &str) -> bool {
 #[non_exhaustive]
 pub enum CredentialError {
     /// A label the builder writes itself was supplied by the caller.
-    ///
-    /// The reference overwrites `d` with its derivation placeholder and treats `v` as a version
-    /// string to be resized, so either would commit to something the caller did not write.
     ReservedLabel {
         /// Which block the label appeared in.
         block: CredentialBlock,
@@ -796,7 +783,7 @@ pub enum CredentialError {
         /// Accepted maximum.
         maximum: usize,
     },
-    /// A privacy salt is empty; the reference would commit the empty string.
+    /// A privacy salt is empty.
     EmptyNonce,
     /// A privacy salt exceeds [`MAX_NONCE_BYTES`].
     NonceTooLong {

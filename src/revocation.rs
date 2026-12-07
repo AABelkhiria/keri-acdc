@@ -8,15 +8,6 @@
 //! This module ports the pure half of `Credentials.revoke` in the pinned
 //! `src/keri/app/credentialing.ts`. Submitting the result is the Signify client's.
 //!
-//! # What the reference cannot express
-//!
-//! Two of its inputs are effectively fixed. Its sequence number is the literal `'1'`, so it can
-//! only revoke a credential whose transaction log holds exactly one prior event; and its prior
-//! digest is read from `cred.status.d`, the state KERIA returns, so it cannot build a revocation
-//! without a round trip first. Both are ordinary inputs here — defaulting to the reference's
-//! values — which makes a revocation constructible offline and correct in a backed registry whose
-//! log carries backer rotations. See `fixtures/issuance/`.
-//!
 //! # Example
 //!
 //! ```
@@ -50,8 +41,8 @@ use crate::transaction::{SignedAnchor, TransactionSeal, assemble};
 
 /// Position of a revocation in a credential's transaction event log when nothing else intervenes.
 ///
-/// The reference writes the literal `'1'`, which is correct exactly when the log holds only the
-/// issuance. [`RevocationEventBuilder::sequence_number`] overrides it.
+/// Correct when the log holds only the issuance; [`RevocationEventBuilder::sequence_number`]
+/// overrides it.
 pub const DEFAULT_REVOCATION_SEQUENCE_NUMBER: u128 = 1;
 
 /// One `rev` transaction event: the record that a credential was revoked.
@@ -142,11 +133,9 @@ impl RevocationEventBuilder {
     /// Starts a revocation of `credential` in `registry`, superseding `prior`.
     ///
     /// `prior` is the digest of the credential's current transaction event — its issuance, unless
-    /// the registry's log has moved on. The reference reads it from the credential state KERIA
-    /// returns; here it is an input, so a revocation is constructible offline.
+    /// the registry's log has moved on. It is an input, so a revocation is constructible offline.
     ///
-    /// The reference defaults the timestamp to a clock reading; a protocol crate reads no clock,
-    /// so a caller supplies a validated [`Timestamp`].
+    /// A protocol crate reads no clock, so a caller supplies a validated [`Timestamp`].
     #[must_use]
     pub const fn new(credential: Said, registry: RegistryIdentifier, prior: Said, timestamp: Timestamp) -> Self {
         Self {
@@ -160,7 +149,7 @@ impl RevocationEventBuilder {
 
     /// Places the revocation elsewhere than immediately after the issuance.
     ///
-    /// Defaults to [`DEFAULT_REVOCATION_SEQUENCE_NUMBER`], the only value the reference can write.
+    /// Defaults to [`DEFAULT_REVOCATION_SEQUENCE_NUMBER`].
     #[must_use]
     pub const fn sequence_number(mut self, sequence_number: u128) -> Self {
         self.sequence_number = sequence_number;

@@ -22,9 +22,8 @@ use crate::credential::CredentialError;
 pub enum TransactionError {
     /// The issuer's configuration forbids anchoring in an interaction event.
     ///
-    /// An establishment-only identifier may only anchor in a rotation, which neither the reference
-    /// nor this port builds; upstream both `issue` and `revoke` throw
-    /// `Establishment only not implemented` here.
+    /// An establishment-only identifier may only anchor in a rotation, which this crate does not
+    /// build.
     EstablishmentOnlyIssuer {
         /// The configuration trait that forbids it, always `EO`.
         trait_code: &'static str,

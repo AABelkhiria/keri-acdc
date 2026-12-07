@@ -28,12 +28,9 @@
 //!
 //! # The message is required on every route
 //!
-//! Four of the five upstream methods write `m: args.message ?? ''`. `admit` writes
-//! `m: args.message`, so an admit built without a message emits an attribute block carrying **no
-//! `m` field at all** — a different message with a different identifier from one carrying the
-//! empty string. Whether the field exists at all should not depend on which argument a caller
-//! happened to omit, so the message is required here and an empty one is spelled explicitly. See
-//! `fixtures/ipex/`.
+//! An attribute block with no `m` field is a different message, with a different identifier, from
+//! one carrying the empty string. Whether the field exists should not depend on which argument a
+//! caller happened to omit, so the message is required and an empty one is spelled explicitly.
 //!
 //! # Example
 //!
@@ -84,14 +81,14 @@ pub const ANCHOR_EMBED: &str = "anc";
 
 /// Largest message text this builder accepts, in bytes.
 ///
-/// The reference imposes no bound. The value is committed into the exchange's identifier and
-/// travels to a peer, so it is bounded here as every other caller-supplied text in this crate is.
+/// The value is committed into the exchange's identifier and travels to a peer, so it is bounded
+/// as every other caller-supplied text in this crate is.
 pub const MAX_MESSAGE_BYTES: usize = 4_096;
 
 /// One step of the IPEX conversation.
 ///
-/// The reference writes these as bare string literals at each call site; the fixture reads them
-/// back out of its syntax tree, and a test asserts each variant against the literal it found.
+/// The fixture reads the reference's route literals out of its syntax tree, and a test asserts
+/// each variant against the literal it found.
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub enum IpexRoute {
     /// A disclosee asks for a credential satisfying a schema.
@@ -151,8 +148,7 @@ impl IpexEnvelope {
     /// Builds an envelope, bounding the message text.
     ///
     /// The message is required on every route — see the module documentation for why — and an
-    /// empty one is spelled as the empty string, which is what four of the five upstream methods
-    /// default to.
+    /// empty one is spelled as the empty string.
     ///
     /// # Errors
     ///
@@ -373,10 +369,7 @@ impl Disclosure {
     /// Assembles a disclosure from the issuance artifacts built here.
     ///
     /// All three attachments are derived: the credential's from the issuance event, the issuance's
-    /// from the anchor, and the anchor's from the signatures the issuer produced over it. The
-    /// reference instead signs the anchor with the *sender's* keeper when no attachment is given,
-    /// which a discloser who is not the issuer cannot do correctly; here the signatures come from
-    /// the artifacts, so there is no such path.
+    /// from the anchor, and the anchor's from the signatures the issuer produced over it.
     ///
     /// # Errors
     ///
@@ -589,7 +582,6 @@ mod tests {
 
     #[test]
     fn an_empty_message_is_spelled_rather_than_omitted() -> Result<(), Box<dyn Error>> {
-        // The reference's admit omits the field entirely; here the empty string is a value.
         let payload = envelope("")?.payload()?;
         assert_eq!(payload.len(), 1);
         assert_eq!(payload.get_text(MESSAGE_LABEL), Some(""));

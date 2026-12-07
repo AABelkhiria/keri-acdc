@@ -42,10 +42,6 @@ naming a label the message writes itself is refused rather than silently readdre
 establishment-only issuer is refused before anything is built, and a disclosure or a signed message
 without signatures is refused rather than assembled.
 
-Where signify-ts emits something unsafe, such as signing another controller's anchor with the
-sender's key, the unsafe behavior is refused and the refusal is pinned by a fixture rather than
-reproduced.
-
 ## Randomness
 
 This crate takes no entropy and reads no clock. Nonces and timestamps are parameters, so every

@@ -221,8 +221,7 @@ impl fmt::Debug for SignedAnchor {
 /// # Errors
 ///
 /// Returns [`TransactionError::EstablishmentOnlyIssuer`] when the state carries `EO`, because such
-/// an identifier may only anchor in a rotation event; the reference throws
-/// `Establishment only not implemented` in the same place.
+/// an identifier may only anchor in a rotation event;
 /// [`TransactionError::SequenceNumberOverflow`] when the log cannot advance, and layered
 /// [`TransactionError::Sad`], [`TransactionError::Said`], and [`TransactionError::Event`] failures
 /// for material that cannot be encoded.

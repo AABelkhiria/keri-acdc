@@ -180,9 +180,7 @@ impl IssuanceEvent {
     /// Encodes the CESR attachment that authenticates the **credential**.
     ///
     /// It is a seal-source triple naming this event — the credential's own transaction inception —
-    /// written without pipelining. This is the reference's `serializeACDCAttachment`, whose
-    /// parameter is named `anc` although every call site passes the issuance event; here it is a
-    /// method, so there is no argument to get wrong.
+    /// written without pipelining. This is the reference's `serializeACDCAttachment`.
     ///
     /// # Errors
     ///
