@@ -6,7 +6,8 @@
 //! credential's status in its registry's log, on the [`transaction`] machinery both share: the
 //! seal that binds a transaction event to the issuer's key event log, the unsigned interaction
 //! event carrying it, and the CESR attachments binding each artifact to the next. [`ipex`] builds
-//! the five messages two controllers exchange to disclose a credential.
+//! the five messages two controllers exchange to disclose a credential. [`verify`] checks a credential
+//! that was received: its status in its registry and the credentials it chains to.
 //!
 //! Everything here is built unsigned. Signing is the caller's, with whatever holds its keys, and
 //! [`transaction::SignedAnchor`] and [`ipex::SignedIpexMessage`] carry the result. Nothing in this
@@ -20,3 +21,4 @@ pub mod ipex;
 pub mod issuance;
 pub mod revocation;
 pub mod transaction;
+pub mod verify;
