@@ -1,8 +1,9 @@
-//! Verifying a received credential: its status in its registry and the credentials it chains to.
+//! Verifying a received credential: its status in its registry, the credentials it chains to
+//! and, with the `json-schema` feature, its schema.
 //!
-//! Each check is a function over what the caller holds: a [`StatusSource`] and a
-//! [`CredentialSource`]. [`VerifyError::is_waiting`] tells a failure that may pass later from
-//! one that never will.
+//! Each check is a function over what the caller holds: a [`StatusSource`], a
+//! [`CredentialSource`] and a [`SchemaSource`]. [`VerifyError::is_waiting`] tells a failure that
+//! may pass later from one that never will.
 //!
 //! Ports keripy's `Verifier.processCredential` and `verifyChain` (`src/keri/vdr/verifying.py`).
 
@@ -13,6 +14,7 @@ use keri_protocol::said::Said;
 use keri_protocol::serialization::SadValue;
 
 use crate::credential::{Credential, ISSUEE_LABEL, RegistryIdentifier, SCHEMA_LABEL};
+use crate::schema::{Schema, SchemaError};
 
 /// Field label of the SAID an edge points to; an edge's `n`.
 pub const NODE_LABEL: &str = "n";
@@ -53,6 +55,19 @@ pub trait CredentialSource {
     ///
     /// Returns the source's error when it cannot be read.
     fn credential(&self, said: &Said) -> Result<Option<Credential>, Self::Error>;
+}
+
+/// Where the schemas credentials name are kept.
+pub trait SchemaSource {
+    /// Why a schema could not be read.
+    type Error: Error + Send + Sync + 'static;
+
+    /// Returns the schema with this SAID, or `None` when it is not held.
+    ///
+    /// # Errors
+    ///
+    /// Returns the source's error when it cannot be read.
+    fn schema(&self, said: &Said) -> Result<Option<Schema>, Self::Error>;
 }
 
 /// How an edge binds the credential it points to: keripy's operators.
@@ -117,6 +132,10 @@ pub enum VerifyError {
         /// The edge's label.
         label: String,
     },
+    /// The credential's schema is not held yet.
+    MissingSchema,
+    /// The schema is another or unusable, or the credential does not conform to it.
+    Schema(SchemaError),
     /// A source could not be read.
     Source(Box<dyn Error + Send + Sync>),
 }
@@ -125,7 +144,7 @@ impl VerifyError {
     /// Returns whether the credential may verify later, once more is known.
     #[must_use]
     pub const fn is_waiting(&self) -> bool {
-        matches!(self, Self::Unknown | Self::MissingChain { .. })
+        matches!(self, Self::Unknown | Self::MissingChain { .. } | Self::MissingSchema)
     }
 
     fn source(error: impl Error + Send + Sync + 'static) -> Self {
@@ -144,6 +163,8 @@ impl fmt::Display for VerifyError {
             Self::Unbound { label } => write!(formatter, "credential at edge `{label}` is not issued to the issuer"),
             Self::ChainSchema { label } => write!(formatter, "credential at edge `{label}` is of another schema"),
             Self::Unsupported { label } => write!(formatter, "operator of edge `{label}` is not supported"),
+            Self::MissingSchema => formatter.write_str("credential's schema is not known"),
+            Self::Schema(source) => write!(formatter, "credential's schema does not hold: {source}"),
             Self::Source(_) => formatter.write_str("source cannot be read"),
         }
     }
@@ -153,6 +174,7 @@ impl Error for VerifyError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
             Self::Source(source) => Some(source.as_ref()),
+            Self::Schema(source) => Some(source),
             _ => None,
         }
     }
@@ -228,4 +250,21 @@ where
         }
     }
     Ok(())
+}
+
+/// Checks that the credential conforms to the schema it names.
+///
+/// # Errors
+///
+/// Returns [`VerifyError::MissingSchema`], [`VerifyError::Schema`] or [`VerifyError::Source`].
+#[cfg(feature = "json-schema")]
+pub fn schema<S: SchemaSource>(credential: &Credential, schemas: &S) -> Result<(), VerifyError> {
+    let held = schemas.schema(&credential.schema()).map_err(VerifyError::source)?;
+    let held = held.ok_or(VerifyError::MissingSchema)?;
+    if held.said() != credential.schema() {
+        return Err(VerifyError::Schema(SchemaError::Unusable {
+            reason: "not the schema asked for".to_owned(),
+        }));
+    }
+    held.validate(credential.raw()).map_err(VerifyError::Schema)
 }

@@ -20,5 +20,6 @@ pub mod error;
 pub mod ipex;
 pub mod issuance;
 pub mod revocation;
+pub mod schema;
 pub mod transaction;
 pub mod verify;
