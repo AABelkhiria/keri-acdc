@@ -34,6 +34,11 @@ serde_json = { version = "1.0.157", default-features = false, features = ["std"]
 name = "credential"
 harness = false
 
+[[bench]]
+name = "verify"
+harness = false
+required-features = ["json-schema"]
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
