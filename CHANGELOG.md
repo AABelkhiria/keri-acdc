@@ -9,6 +9,8 @@
 
 - `Credential::parse`, which reads a received credential and verifies its identifiers, and
   `Credential::edges` and `Credential::rules`.
+- `verify::status` and `verify::chain`, which check a credential's status and the credentials its
+  edges point to.
 
 ## [0.2.0] - 2026-10-30
 
