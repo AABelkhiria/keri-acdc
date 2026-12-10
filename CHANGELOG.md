@@ -3,6 +3,18 @@
 > Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 > and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-10
+
+### Added
+
+- `Credential::parse`, which reads a received credential and verifies its identifiers, and
+  `Credential::edges` and `Credential::rules`.
+- `verify::status` and `verify::chain`, which check a credential's status and the credentials its
+  edges point to.
+- `schema::Schema`, a schema read from JSON with its `$id` verified.
+- The `json-schema` feature, with `Schema::validate` and `verify::schema`, which check a
+  credential against its schema.
+
 ## [0.2.0] - 2026-10-30
 
 ### Changed

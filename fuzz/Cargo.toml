@@ -8,7 +8,7 @@ edition = "2024"
 cargo-fuzz = true
 
 [dependencies]
-keri-acdc = { path = ".." }
+keri-acdc = { path = "..", features = ["json-schema"] }
 keri-cesr = { version = "0.1.0", features = ["crypto"] }
 keri-protocol = "0.2.0"
 libfuzzer-sys = "0.4.13"
@@ -23,6 +23,20 @@ bench = false
 [[bin]]
 name = "issuance"
 path = "fuzz_targets/issuance.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse"
+path = "fuzz_targets/parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "schema"
+path = "fuzz_targets/schema.rs"
 test = false
 doc = false
 bench = false

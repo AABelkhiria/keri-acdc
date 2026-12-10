@@ -72,7 +72,7 @@ use std::error::Error;
 use keri_cesr::crypto::digest::DigestAlgorithm;
 use keri_protocol::event::timestamp::Timestamp;
 use keri_protocol::prefix::{IdentifierPrefix, PrefixError};
-use keri_protocol::said::{DEFAULT_SAID_LABEL, Said, SaidError};
+use keri_protocol::said::{DEFAULT_SAID_LABEL, Said, SaidError, SaidVerification};
 use keri_protocol::serialization::{
     IDENTIFIER_LABEL, SAID_LABEL, Sad, SadError, SadValue, SerializationError, SerializedEvent, VERSION_LABEL,
 };
@@ -459,6 +459,96 @@ impl Credential {
     }
 }
 
+impl Credential {
+    /// Reads a received credential and verifies its `d` and `a.d`.
+    ///
+    /// Its fields are `v d u? i ri s a e? r?` in that order, and `a` is a block with `d` and `dt`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`CredentialError::Serialization`], [`CredentialError::Field`] or
+    /// [`CredentialError::Said`] for bytes that are not such a credential, and a builder's
+    /// errors for a block it would refuse.
+    pub fn parse(raw: &[u8]) -> Result<Self, CredentialError> {
+        let serialized = SerializedEvent::parse(raw)?;
+        let fields = serialized.sad();
+        if !fields
+            .get_text(VERSION_LABEL)
+            .is_some_and(|version| version.starts_with("ACDC"))
+        {
+            return Err(CredentialError::field(VERSION_LABEL));
+        }
+        // The labels present are a subsequence of the fixed order.
+        let mut order = CONTAINER_LABELS.iter();
+        for (label, _) in fields.entries() {
+            if !order.any(|(known, _)| *known == label) {
+                return Err(CredentialError::field(label));
+            }
+        }
+        let required = CONTAINER_LABELS.iter().filter(|(_, required)| *required);
+        if let Some((missing, _)) = required.clone().find(|(label, _)| !fields.contains(label)) {
+            return Err(CredentialError::field(missing));
+        }
+        let text = |label: &'static str| fields.get_text(label).ok_or_else(|| CredentialError::field(label));
+        let block = |label: &'static str| match fields.get(label) {
+            None => Ok(None),
+            Some(SadValue::Map(block)) => Ok(Some(block)),
+            Some(_) => Err(CredentialError::field(label)),
+        };
+        if fields.contains(NONCE_LABEL) {
+            check_nonce(text(NONCE_LABEL)?)?;
+        }
+        let attributes = block(ATTRIBUTES_LABEL)?.ok_or_else(|| CredentialError::field(ATTRIBUTES_LABEL))?;
+        check_block(CredentialBlock::Attributes, attributes)?;
+        if let Some(edges) = block(EDGES_LABEL)? {
+            check_block(CredentialBlock::Edges, edges)?;
+        }
+        if let Some(rules) = block(RULES_LABEL)? {
+            check_block(CredentialBlock::Rules, rules)?;
+        }
+        let within = |label: &'static str| attributes.get_text(label).ok_or_else(|| CredentialError::field(label));
+        let said = Said::from_qb64(text(SAID_LABEL)?)?;
+        said.verify(fields, DEFAULT_SAID_LABEL, SaidVerification::strict())?;
+        let attributes_said = Said::from_qb64(within(SAID_LABEL)?)?;
+        attributes_said.verify(attributes, DEFAULT_SAID_LABEL, SaidVerification::strict())?;
+        let timestamp = Timestamp::parse(within(TIMESTAMP_LABEL)?);
+        Ok(Self {
+            said,
+            attributes_said,
+            issuer: IdentifierPrefix::from_qb64(text(IDENTIFIER_LABEL)?)?,
+            registry: RegistryIdentifier::from_qb64(text(REGISTRY_LABEL)?)?,
+            schema: Said::from_qb64(text(SCHEMA_LABEL)?)?,
+            timestamp: timestamp.map_err(|_| CredentialError::field(TIMESTAMP_LABEL))?,
+            serialized,
+        })
+    }
+
+    /// Borrows the edge block that chains this credential to others; its `e`.
+    #[must_use]
+    pub fn edges(&self) -> Option<&Sad> {
+        self.serialized.sad().get(EDGES_LABEL).and_then(SadValue::as_map)
+    }
+
+    /// Borrows the rule block; its `r`.
+    #[must_use]
+    pub fn rules(&self) -> Option<&Sad> {
+        self.serialized.sad().get(RULES_LABEL).and_then(SadValue::as_map)
+    }
+}
+
+/// The container's labels in order, and whether each is required.
+const CONTAINER_LABELS: [(&str, bool); 9] = [
+    (VERSION_LABEL, true),
+    (SAID_LABEL, true),
+    (NONCE_LABEL, false),
+    (IDENTIFIER_LABEL, true),
+    (REGISTRY_LABEL, true),
+    (SCHEMA_LABEL, true),
+    (ATTRIBUTES_LABEL, true),
+    (EDGES_LABEL, false),
+    (RULES_LABEL, false),
+];
+
 /// Builds one ACDC credential and derives both of its identifiers.
 ///
 /// The issuer, registry, schema, and attribute block are all required: a credential outside a
@@ -783,6 +873,11 @@ pub enum CredentialError {
         /// Accepted maximum.
         maximum: usize,
     },
+    /// A field read from bytes is missing, misplaced, unknown or misshapen.
+    Field {
+        /// The field's label.
+        label: String,
+    },
     /// A privacy salt is empty.
     EmptyNonce,
     /// A privacy salt exceeds [`MAX_NONCE_BYTES`].
@@ -843,6 +938,7 @@ impl fmt::Display for CredentialError {
             Self::BlockTooDeep { block, maximum } => {
                 write!(formatter, "the {block} block nests deeper than maximum {maximum}")
             }
+            Self::Field { label } => write!(formatter, "field `{label}` is missing, misplaced or malformed"),
             Self::EmptyNonce => formatter.write_str("a privacy salt may not be empty"),
             Self::NonceTooLong { maximum, actual } => {
                 write!(formatter, "a privacy salt of {actual} bytes exceeds maximum {maximum}")
@@ -851,6 +947,14 @@ impl fmt::Display for CredentialError {
             Self::Sad { source } => write!(formatter, "field assembly failed: {source}"),
             Self::Serialization { source } => write!(formatter, "serialization failed: {source}"),
             Self::Prefix { source } => write!(formatter, "identifier encoding failed: {source}"),
+        }
+    }
+}
+
+impl CredentialError {
+    fn field(label: &str) -> Self {
+        Self::Field {
+            label: label.chars().take(MAX_LABEL_BYTES.min(32)).collect(),
         }
     }
 }
