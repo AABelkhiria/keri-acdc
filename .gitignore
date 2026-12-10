@@ -18,3 +18,7 @@
 .DS_Store
 .idea/
 .vscode/
+
+# keripy vector generator (tools/keripy-vectors)
+/tools/keripy-vectors/.venv/
+/tools/keripy-vectors/__pycache__/

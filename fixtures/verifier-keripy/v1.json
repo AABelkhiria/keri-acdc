@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "upstream": "https://github.com/WebOfTrust/keripy.git",
+  "reference_sha": "4ce4cc79e06653f77342be1bf604086b89b1f090",
+  "reference_version": "1.3.6",
+  "generated_on": "2026-12-10",
+  "sources": [
+    "src/keri/core/scheming.py",
+    "src/keri/vdr/verifying.py",
+    "src/keri/vc/proving.py"
+  ],
+  "schemas": [
+    {
+      "name": "far",
+      "about": "The schema of the credentials chained to.",
+      "raw": "{\"$id\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Legal Entity\",\"type\":\"object\",\"credentialType\":\"LegalEntity\",\"version\":\"1.0.0\",\"properties\":{\"v\":{\"type\":\"string\"},\"d\":{\"type\":\"string\"},\"u\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"ri\":{\"type\":\"string\"},\"s\":{\"type\":\"string\"},\"a\":{\"oneOf\":[{\"type\":\"string\"},{\"$ref\":\"#/$defs/attributes\"}]}},\"additionalProperties\":false,\"required\":[\"v\",\"d\",\"i\",\"ri\",\"s\",\"a\"],\"$defs\":{\"attributes\":{\"type\":\"object\",\"properties\":{\"d\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"dt\":{\"type\":\"string\",\"format\":\"date-time\"},\"LEI\":{\"type\":\"string\",\"minLength\":20,\"maxLength\":20}},\"additionalProperties\":false,\"required\":[\"d\",\"dt\",\"LEI\"]}}}",
+      "keripy": "Accepted",
+      "said": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna"
+    },
+    {
+      "name": "near",
+      "about": "The schema of the credentials that chain.",
+      "raw": "{\"$id\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Engagement\",\"type\":\"object\",\"credentialType\":\"Engagement\",\"version\":\"1.0.0\",\"properties\":{\"v\":{\"type\":\"string\"},\"d\":{\"type\":\"string\"},\"u\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"ri\":{\"type\":\"string\"},\"s\":{\"type\":\"string\"},\"a\":{\"oneOf\":[{\"type\":\"string\"},{\"$ref\":\"#/$defs/attributes\"}]},\"e\":{\"type\":\"object\"}},\"additionalProperties\":false,\"required\":[\"v\",\"d\",\"i\",\"ri\",\"s\",\"a\",\"e\"],\"$defs\":{\"attributes\":{\"type\":\"object\",\"properties\":{\"d\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"dt\":{\"type\":\"string\",\"format\":\"date-time\"},\"role\":{\"type\":\"string\",\"enum\":[\"officer\",\"agent\"]},\"level\":{\"type\":\"integer\"}},\"additionalProperties\":false,\"required\":[\"d\",\"dt\",\"role\"]}}}",
+      "keripy": "Accepted",
+      "said": "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+    },
+    {
+      "name": "indented",
+      "about": "The first schema, indented.",
+      "raw": "{\n  \"$id\": \"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Legal Entity\",\n  \"type\": \"object\",\n  \"credentialType\": \"LegalEntity\",\n  \"version\": \"1.0.0\",\n  \"properties\": {\n    \"v\": {\n      \"type\": \"string\"\n    },\n    \"d\": {\n      \"type\": \"string\"\n    },\n    \"u\": {\n      \"type\": \"string\"\n    },\n    \"i\": {\n      \"type\": \"string\"\n    },\n    \"ri\": {\n      \"type\": \"string\"\n    },\n    \"s\": {\n      \"type\": \"string\"\n    },\n    \"a\": {\n      \"oneOf\": [\n        {\n          \"type\": \"string\"\n        },\n        {\n          \"$ref\": \"#/$defs/attributes\"\n        }\n      ]\n    }\n  },\n  \"additionalProperties\": false,\n  \"required\": [\n    \"v\",\n    \"d\",\n    \"i\",\n    \"ri\",\n    \"s\",\n    \"a\"\n  ],\n  \"$defs\": {\n    \"attributes\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"d\": {\n          \"type\": \"string\"\n        },\n        \"i\": {\n          \"type\": \"string\"\n        },\n        \"dt\": {\n          \"type\": \"string\",\n          \"format\": \"date-time\"\n        },\n        \"LEI\": {\n          \"type\": \"string\",\n          \"minLength\": 20,\n          \"maxLength\": 20\n        }\n      },\n      \"additionalProperties\": false,\n      \"required\": [\n        \"d\",\n        \"dt\",\n        \"LEI\"\n      ]\n    }\n  }\n}",
+      "keripy": "Accepted",
+      "said": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna"
+    },
+    {
+      "name": "another_title",
+      "about": "The first schema with its title changed and its `$id` kept.",
+      "raw": "{\"$id\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Another\",\"type\":\"object\",\"credentialType\":\"LegalEntity\",\"version\":\"1.0.0\",\"properties\":{\"v\":{\"type\":\"string\"},\"d\":{\"type\":\"string\"},\"u\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"ri\":{\"type\":\"string\"},\"s\":{\"type\":\"string\"},\"a\":{\"oneOf\":[{\"type\":\"string\"},{\"$ref\":\"#/$defs/attributes\"}]}},\"additionalProperties\":false,\"required\":[\"v\",\"d\",\"i\",\"ri\",\"s\",\"a\"],\"$defs\":{\"attributes\":{\"type\":\"object\",\"properties\":{\"d\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"dt\":{\"type\":\"string\",\"format\":\"date-time\"},\"LEI\":{\"type\":\"string\",\"minLength\":20,\"maxLength\":20}},\"additionalProperties\":false,\"required\":[\"d\",\"dt\",\"LEI\"]}}}",
+      "keripy": "ValidationError",
+      "said": null
+    },
+    {
+      "name": "no_id",
+      "about": "The first schema without its `$id`.",
+      "raw": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Legal Entity\",\"type\":\"object\",\"credentialType\":\"LegalEntity\",\"version\":\"1.0.0\",\"properties\":{\"v\":{\"type\":\"string\"},\"d\":{\"type\":\"string\"},\"u\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"ri\":{\"type\":\"string\"},\"s\":{\"type\":\"string\"},\"a\":{\"oneOf\":[{\"type\":\"string\"},{\"$ref\":\"#/$defs/attributes\"}]}},\"additionalProperties\":false,\"required\":[\"v\",\"d\",\"i\",\"ri\",\"s\",\"a\"],\"$defs\":{\"attributes\":{\"type\":\"object\",\"properties\":{\"d\":{\"type\":\"string\"},\"i\":{\"type\":\"string\"},\"dt\":{\"type\":\"string\",\"format\":\"date-time\"},\"LEI\":{\"type\":\"string\",\"minLength\":20,\"maxLength\":20}},\"additionalProperties\":false,\"required\":[\"d\",\"dt\",\"LEI\"]}}}",
+      "keripy": "ValidationError",
+      "said": null
+    },
+    {
+      "name": "not_a_schema",
+      "about": "A `type` that is a number, under its own SAID.",
+      "raw": "{\"$id\":\"EMVjPunSMEjwmHsqj-5wp-V9S6dp2nwDlGj5sSPe2zUx\",\"type\":12}",
+      "keripy": "ValidationError",
+      "said": null
+    },
+    {
+      "name": "not_json",
+      "about": "Bytes that are not JSON.",
+      "raw": "{\"$id\":",
+      "keripy": "DeserializeError",
+      "said": null
+    }
+  ],
+  "validations": [
+    {
+      "name": "conforming",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+      "keripy": "Accepted"
+    },
+    {
+      "name": "without_an_issuee",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+      "keripy": "Accepted"
+    },
+    {
+      "name": "attributes_as_a_said",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\"}",
+      "keripy": "Accepted"
+    },
+    {
+      "name": "required_attribute_missing",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\"}}",
+      "keripy": "ValidationError"
+    },
+    {
+      "name": "attribute_too_short",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493\"}}",
+      "keripy": "ValidationError"
+    },
+    {
+      "name": "attribute_of_another_type",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":5493001}}",
+      "keripy": "ValidationError"
+    },
+    {
+      "name": "attribute_not_in_the_schema",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\",\"more\":\"x\"}}",
+      "keripy": "ValidationError"
+    },
+    {
+      "name": "field_not_in_the_schema",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"},\"e\":{}}",
+      "keripy": "ValidationError"
+    },
+    {
+      "name": "required_field_missing",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+      "keripy": "ValidationError"
+    },
+    {
+      "name": "timestamp_that_is_no_date",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":\"ACDC10JSON000000_\",\"d\":\"\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"ri\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"\",\"dt\":\"yesterday\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+      "keripy": "Accepted"
+    },
+    {
+      "name": "not_json",
+      "schema": "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+      "json": "{\"v\":",
+      "keripy": "ValidationError"
+    }
+  ],
+  "verifier": {
+    "issuer": "EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze",
+    "authority": "EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8",
+    "holder": "EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df",
+    "steps": [
+      {
+        "name": "before_its_issuance",
+        "about": "A credential its registry does not hold yet.",
+        "credential": "{\"v\":\"ACDC10JSON000197_\",\"d\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"EO0nJzFoGyTozOq2QYINgljZIDq8La2x-qyxSj49Xszg\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+        "said": "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+        "statuses": {},
+        "held": [],
+        "schemas": [],
+        "keripy": "MissingRegistryError"
+      },
+      {
+        "name": "before_its_schema",
+        "about": "The credential, issued, its schema not held.",
+        "credential": "{\"v\":\"ACDC10JSON000197_\",\"d\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"EO0nJzFoGyTozOq2QYINgljZIDq8La2x-qyxSj49Xszg\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+        "said": "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued"
+        },
+        "held": [],
+        "schemas": [],
+        "keripy": "MissingSchemaError"
+      },
+      {
+        "name": "issued",
+        "about": "The credential, issued, its schema held.",
+        "credential": "{\"v\":\"ACDC10JSON000197_\",\"d\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"EO0nJzFoGyTozOq2QYINgljZIDq8La2x-qyxSj49Xszg\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+        "said": "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued"
+        },
+        "held": [],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "not_of_its_schema",
+        "about": "A credential whose attribute is shorter than its schema allows.",
+        "credential": "{\"v\":\"ACDC10JSON000187_\",\"d\":\"EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"EFxhSaFou2HLGtjirWnnajPRckMG1Hg1TvHGXWCblib3\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493\"}}",
+        "said": "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "FailedSchemaValidationError"
+      },
+      {
+        "name": "chained",
+        "about": "A credential of the issuer with an edge to the first.",
+        "credential": "{\"v\":\"ACDC10JSON0001d3_\",\"d\":\"EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\"}}}",
+        "said": "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_i2i",
+        "about": "The edge says `I2I` and names the first's schema.",
+        "credential": "{\"v\":\"ACDC10JSON000210_\",\"d\":\"EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"o\":\"I2I\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\"}}}",
+        "said": "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_ni2i",
+        "about": "The edge says `NI2I`.",
+        "credential": "{\"v\":\"ACDC10JSON0001de_\",\"d\":\"EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"o\":\"NI2I\"}}}",
+        "said": "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_unknown_operator",
+        "about": "The edge's operator is none keripy knows.",
+        "credential": "{\"v\":\"ACDC10JSON0001dd_\",\"d\":\"EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"o\":\"X2X\"}}}",
+        "said": "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_by_another",
+        "about": "A credential of the authority, to which the first was not issued.",
+        "credential": "{\"v\":\"ACDC10JSON0001d3_\",\"d\":\"ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\"}}}",
+        "said": "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "MissingChainError"
+      },
+      {
+        "name": "chained_by_another_ni2i",
+        "about": "The same, the edge saying `NI2I`.",
+        "credential": "{\"v\":\"ACDC10JSON0001de_\",\"d\":\"EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"o\":\"NI2I\"}}}",
+        "said": "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_di2i",
+        "about": "The edge says `DI2I`.",
+        "credential": "{\"v\":\"ACDC10JSON0001de_\",\"d\":\"EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"o\":\"DI2I\"}}}",
+        "said": "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "NotImplementedError"
+      },
+      {
+        "name": "chained_to_another_schema",
+        "about": "The edge names a schema the first is not of.",
+        "credential": "{\"v\":\"ACDC10JSON000206_\",\"d\":\"EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\"}}}",
+        "said": "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_to_one_refused",
+        "about": "An edge to the credential refused for its schema.",
+        "credential": "{\"v\":\"ACDC10JSON0001d3_\",\"d\":\"EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB\"}}}",
+        "said": "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "MissingChainError"
+      },
+      {
+        "name": "chained_to_one_not_held",
+        "about": "An edge to a credential not offered yet.",
+        "credential": "{\"v\":\"ACDC10JSON0001d3_\",\"d\":\"EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EG0SfhRvluvhlMjhk1EGeNpwbiOPmVYQ_D4APeZF0T1A\"}}}",
+        "said": "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "MissingChainError"
+      },
+      {
+        "name": "issued_to_nobody",
+        "about": "A credential naming no issuee.",
+        "credential": "{\"v\":\"ACDC10JSON000164_\",\"d\":\"ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"EJb0Tt-DSZUGtdWxHlgdWTJZSAqnUCDO8snVfdk7OmWb\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+        "said": "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_to_nobodys",
+        "about": "An edge to it.",
+        "credential": "{\"v\":\"ACDC10JSON0001d3_\",\"d\":\"EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY\"}}}",
+        "said": "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_to_nobodys_i2i",
+        "about": "An edge to it saying `I2I`.",
+        "credential": "{\"v\":\"ACDC10JSON0001dd_\",\"d\":\"EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY\",\"o\":\"I2I\"}}}",
+        "said": "EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m": "Issued",
+          "EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "MissingChainError"
+      },
+      {
+        "name": "edge_that_is_text",
+        "about": "An edge that is the SAID alone.",
+        "credential": "{\"v\":\"ACDC10JSON0001cd_\",\"d\":\"EGu5mvCMyFLKHh7m-J6O9-stVeGQ-wEhg-AuiPtQysVH\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\"}}",
+        "said": "EGu5mvCMyFLKHh7m-J6O9-stVeGQ-wEhg-AuiPtQysVH",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m": "Issued",
+          "EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR": "Issued",
+          "EGu5mvCMyFLKHh7m-J6O9-stVeGQ-wEhg-AuiPtQysVH": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "TypeError"
+      },
+      {
+        "name": "edge_without_a_node",
+        "about": "An edge naming no credential.",
+        "credential": "{\"v\":\"ACDC10JSON0001d3_\",\"d\":\"EI5WhBAjRutnJQ_MhdWDBwq32QQXiA3NqSJBzoo2fwSU\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"ELeHMZ-p6L-Xb_qmARlqYGQGJgC1b0ef2yATPcebAJz7\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"officer\"},\"e\":{\"d\":\"\",\"far\":{\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\"}}}",
+        "said": "EI5WhBAjRutnJQ_MhdWDBwq32QQXiA3NqSJBzoo2fwSU",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m": "Issued",
+          "EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR": "Issued",
+          "EGu5mvCMyFLKHh7m-J6O9-stVeGQ-wEhg-AuiPtQysVH": "Issued",
+          "EI5WhBAjRutnJQ_MhdWDBwq32QQXiA3NqSJBzoo2fwSU": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "KeyError"
+      },
+      {
+        "name": "attributes_changed",
+        "about": "The first with an attribute changed and only its own SAID made again.",
+        "credential": "{\"v\":\"ACDC10JSON000197_\",\"d\":\"ED5imkk6bf6nx92LjvBVHCGv2ZW9yQYTl0maKlSvfK4j\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"EO0nJzFoGyTozOq2QYINgljZIDq8La2x-qyxSj49Xszg\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R19\"}}",
+        "said": "ED5imkk6bf6nx92LjvBVHCGv2ZW9yQYTl0maKlSvfK4j",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Issued",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m": "Issued",
+          "EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR": "Issued",
+          "EGu5mvCMyFLKHh7m-J6O9-stVeGQ-wEhg-AuiPtQysVH": "Issued",
+          "EI5WhBAjRutnJQ_MhdWDBwq32QQXiA3NqSJBzoo2fwSU": "Issued",
+          "ED5imkk6bf6nx92LjvBVHCGv2ZW9yQYTl0maKlSvfK4j": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "revoked",
+        "about": "The first, revoked.",
+        "credential": "{\"v\":\"ACDC10JSON000197_\",\"d\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\",\"i\":\"EHNEVVHKXfkjlfi22PuInmkCaJEOK1-D3xA9WE4zQzN8\",\"ri\":\"EEeGOBksoyxITWdMeffrVlslp3NrykntDliPjdtUdiFG\",\"s\":\"EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna\",\"a\":{\"d\":\"EO0nJzFoGyTozOq2QYINgljZIDq8La2x-qyxSj49Xszg\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"LEI\":\"5493001KJTIIGC8Y1R17\"}}",
+        "said": "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Revoked",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m": "Issued",
+          "EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR": "Issued",
+          "EGu5mvCMyFLKHh7m-J6O9-stVeGQ-wEhg-AuiPtQysVH": "Issued",
+          "EI5WhBAjRutnJQ_MhdWDBwq32QQXiA3NqSJBzoo2fwSU": "Issued",
+          "ED5imkk6bf6nx92LjvBVHCGv2ZW9yQYTl0maKlSvfK4j": "Issued",
+          "EBs1aGAnJNumm8hqQiL7tIf4m7yQavKMjfVeSvxYtLU0": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m",
+          "ED5imkk6bf6nx92LjvBVHCGv2ZW9yQYTl0maKlSvfK4j"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "Accepted"
+      },
+      {
+        "name": "chained_to_one_revoked",
+        "about": "An edge to it.",
+        "credential": "{\"v\":\"ACDC10JSON0001d1_\",\"d\":\"EBs1aGAnJNumm8hqQiL7tIf4m7yQavKMjfVeSvxYtLU0\",\"i\":\"EIqTaQiZw73plMOq8pqHTi9BDgDrrE7iE9v2XfN2Izze\",\"ri\":\"EGDb7jYXDc0SqpTwKNFIB009tkWpuUiwBR7WZQkNJyle\",\"s\":\"ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP\",\"a\":{\"d\":\"EH6Yv61ldg6zzjUWLi2M0SiW9Fbcy_hDg104wJ0dUWku\",\"i\":\"EGK216v1yguLfex4YRFnG7k1sXRjh3OKY7QqzdKsx7df\",\"dt\":\"2021-01-01T00:00:00.000000+00:00\",\"role\":\"agent\"},\"e\":{\"d\":\"\",\"far\":{\"n\":\"EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL\"}}}",
+        "said": "EBs1aGAnJNumm8hqQiL7tIf4m7yQavKMjfVeSvxYtLU0",
+        "statuses": {
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL": "Revoked",
+          "EM5-3K0-jixlEfyXRP89ltI8HiGHwWOcoFjHUPgCB8HB": "Issued",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F": "Issued",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj": "Issued",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ": "Issued",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx": "Issued",
+          "ELI6S_SJqQ8FcPalx3ipIErpzqoD2vsNXy1HdZT937f5": "Issued",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy": "Issued",
+          "EJaci_vPXNwspq4O4ornG4MXZZZnWD9knu9saSOiM8w2": "Issued",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5": "Issued",
+          "EGaoRqghz1Z7VaXxm3S5lQTVm7KUGvgqPPtrPyfYxFc3": "Issued",
+          "EMTk-f0Tr6w6zM7v52gpqIIKrYg7EVNQjHJFOZE8VuUu": "Issued",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY": "Issued",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m": "Issued",
+          "EOU1fC4yULHzDZKKaWbA5BMquL1NoA2hsG-47mdRFliR": "Issued",
+          "EGu5mvCMyFLKHh7m-J6O9-stVeGQ-wEhg-AuiPtQysVH": "Issued",
+          "EI5WhBAjRutnJQ_MhdWDBwq32QQXiA3NqSJBzoo2fwSU": "Issued",
+          "ED5imkk6bf6nx92LjvBVHCGv2ZW9yQYTl0maKlSvfK4j": "Issued",
+          "EBs1aGAnJNumm8hqQiL7tIf4m7yQavKMjfVeSvxYtLU0": "Issued"
+        },
+        "held": [
+          "EH2jZFF1ICBJuk9ZXsEhxzJ3ebwMLXpfAmtwCXiSkSiL",
+          "EAMU-jtazqjp3R_AhcXSNQ6Wx5oO97IY9iGq4sMvYz-F",
+          "EOTPCrj4gLhcxjdV63dP3y_8REiyy0-gPhU89SlIuOjj",
+          "EJzXWLiVifuz-lQogACdsMPsIKGaODo1E-VvuKmJFSzQ",
+          "EF3CdpHg2ZIa2z9I22f4kh6mt4KIgHc6uYhCwmKPONxx",
+          "EKPlox_eucD1rny0SLAXqLO6vsn_GQBqbQj3-xpFQcDy",
+          "EOVGTxf9SG1qA6aQzVrYShiYAqdp8N82acUO6Nm6QEY5",
+          "ECoJ7-9g6SURN3DglY2a2k-FSF83jLsQB4uchsg5FJSY",
+          "EBRaLDlEarzTWUk_tTU-p6B_rbznKWNVXOeHsQKPDH-m",
+          "ED5imkk6bf6nx92LjvBVHCGv2ZW9yQYTl0maKlSvfK4j"
+        ],
+        "schemas": [
+          "EAltIC8d3QOcTIhvUqEDIYbMgi_dFsW-f1P2LJk79yna",
+          "ENjjO5vAzWt9GJPaH5K81yG4Jk1YjIz_BL1GLLZaTGtP"
+        ],
+        "keripy": "RevokedChainError"
+      }
+    ]
+  }
+}
