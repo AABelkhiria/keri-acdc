@@ -11,6 +11,9 @@
   `Credential::edges` and `Credential::rules`.
 - `verify::status` and `verify::chain`, which check a credential's status and the credentials its
   edges point to.
+- `schema::Schema`, a schema read from JSON with its `$id` verified.
+- The `json-schema` feature, with `Schema::validate` and `verify::schema`, which check a
+  credential against its schema.
 
 ## [0.2.0] - 2026-10-30
 
